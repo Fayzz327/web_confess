@@ -1,0 +1,20 @@
+// Schema database balasan.
+// Pakai PostgreSQL (Supabase) biar balasan bisa tersimpan permanen,
+// baik di laptop (npm run dev) maupun di Vercel.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Balasan dari orang yang membuka halaman confess
+model Reply {
+  id        String   @id @default(cuid())
+  kind      String // "chip" (jawaban cepat) atau "text" (tulis sendiri)
+  body      String // isi balasan
+  createdAt DateTime @default(now())
+}
